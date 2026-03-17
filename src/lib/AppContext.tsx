@@ -131,15 +131,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     state.bootCards.forEach((c) => { bootCode += "  " + processCard(c); });
     state.runningCards.forEach((c) => { runCode += "  " + processCard(c); });
 
-    const fullCode = \`\${Array.from(includes).join("\\n")}
-\${Array.from(globals).join("\\n")}
+    const fullCode = `${Array.from(includes).join("\\n")}
+${Array.from(globals).join("\\n")}
 
 void setup() {
-\${bootCode}}
+${bootCode}}
 
 void loop() {
-\${runCode}}
-\`;
+${runCode}}
+`;
     dispatch({ type: "SET_GENERATED_CODE", code: fullCode });
   }, [state.bootCards, state.runningCards, state.moduleChips]);
 

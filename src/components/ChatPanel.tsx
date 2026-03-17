@@ -114,8 +114,8 @@ export function ChatPanel() {
                             </div>
                         )}
                         {state.chatHistory.map((msg, i) => (
-                            <div key={i} className={`flex \${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                <div className={`max-w-[85%] rounded-2xl p-3 text-sm \${msg.role === 'user' ? 'bg-indigo-600 font-medium text-white rounded-tr-sm' : 'bg-white/10 text-white/90 rounded-tl-sm'}`}>
+                            <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                <div className={`max-w-[85%] rounded-2xl p-3 text-sm ${msg.role === 'user' ? 'bg-indigo-600 font-medium text-white rounded-tr-sm' : 'bg-white/10 text-white/90 rounded-tl-sm'}`}>
                                     {msg.content === "Want me to help you get started?" ? (
                                         <div>
                                             <p className="mb-3">{msg.content}</p>

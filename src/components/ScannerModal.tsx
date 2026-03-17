@@ -52,7 +52,7 @@ export function ScannerModal({ onClose }: { onClose: () => void }) {
 
         // Chat tip
         if (parsed.tips) {
-            dispatch({ type: "ADD_CHAT_MESSAGE", message: { role: "assistant", content: \`I see you added a \${parsed.name}! \${parsed.tips}\` } });
+            dispatch({ type: "ADD_CHAT_MESSAGE", message: { role: "assistant", content: `I see you added a ${parsed.name}! ${parsed.tips}` } });
         }
 
         confetti({

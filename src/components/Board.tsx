@@ -42,9 +42,9 @@ export function Board() {
                 <div
                   ref={provided.innerRef}
                   {...provided.droppableProps}
-                  className={`flex flex-col gap-4 w-full max-w-[320px] min-h-[50vh] pb-32 \${snapshot.isDraggingOver ? 'bg-white/5 rounded-3xl p-4' : ''} transition-all`}
+                  className={`flex flex-col gap-4 w-full max-w-[320px] min-h-[50vh] pb-32 ${snapshot.isDraggingOver ? 'bg-white/5 rounded-3xl p-4' : ''} transition-all`}
                 >
-                  {state[`\${col}Cards`].map((card, index) => {
+                  {state[`${col}Cards`].map((card, index) => {
                     const def = getDef(card.definitionId);
                     if (!def) return null;
 
@@ -62,10 +62,10 @@ export function Board() {
                               ...provided.draggableProps.style,
                               rotate: snapshot.isDragging ? 2 : 0,
                             }}
-                            className={`w-full relative rounded-2xl overflow-hidden \${col === 'running' ? 'running-pulse' : ''}`}
+                            className={`w-full relative rounded-2xl overflow-hidden ${col === 'running' ? 'running-pulse' : ''}`}
                           >
                             {/* Card Content Fake */}
-                            <div className="p-4" style={{ backgroundColor: def.categoryId === 'control' ? '#f59e0b' : def.categoryId === 'digital' ? '#3b82f6' : def.categoryId === 'serial' ? '#10b981' : def.color || '#333', boxShadow: \`0 4px 20px \${def.color}40\` }}>
+                            <div className="p-4" style={{ backgroundColor: def.categoryId === 'control' ? '#f59e0b' : def.categoryId === 'digital' ? '#3b82f6' : def.categoryId === 'serial' ? '#10b981' : def.color || '#333', boxShadow: `0 4px 20px ${def.color}40` }}>
                               <div className="flex items-center gap-3">
                                 {!def.undeletable && (
                                   <div {...provided.dragHandleProps} className="text-white/40 hover:text-white cursor-grab">⋮⋮</div>

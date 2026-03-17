@@ -82,7 +82,7 @@ export function Header() {
                 </motion.div>
                 <h2 className="text-3xl font-bold mb-4">{state.uploadStatus}</h2>
                 <div className="w-64 h-2 bg-white/10 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} animate={{ width: \`\${state.uploadProgress}%\` }} className="h-full bg-emerald-500" />
+                    <motion.div initial={{ width: 0 }} animate={{ width: `${state.uploadProgress}%` }} className="h-full bg-emerald-500" />
                 </div>
            </motion.div>
         )}
