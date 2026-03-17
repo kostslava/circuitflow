@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a0e1a;
+  --color-navy-dark: #071a1a;
+  
+  --color-control: #f59e0b;
+  --color-digital: #3b82f6;
+  --color-serial: #10b981;
+  --color-analog: #8b5cf6;
+  --color-math: #f43f5e;
+}
+
+@layer utilities {
+  .running-pulse {
+    animation: runningPulse 2s infinite ease-in-out;
+  }
+  .bg-breathe {
+    animation: bgBreathe 30s infinite alternate;
+  }
+}
+
+@keyframes runningPulse {
+  0% { border-left: 4px solid rgba(255,255,255,0.1); }
+  50% { border-left: 4px solid rgba(255,255,255,0.8); }
+  100% { border-left: 4px solid rgba(255,255,255,0.1); }
+}
+
+@keyframes bgBreathe {
+  0% { background-color: var(--color-navy); }
+  50% { background-color: var(--color-navy-dark); }
+  100% { background-color: var(--color-navy); }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; 
+  background-color: var(--color-navy);
+}
